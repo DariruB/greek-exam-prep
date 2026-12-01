@@ -1,0 +1,12 @@
+{
+  "name": "greek-exam-prep",
+  "version": "1.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Offline trainer for the Greek B1 language certification exam (ΚΕΓ)",
+  "scripts": {
+    "start": "python serve.py 5173",
+    "check": "node scripts/check.mjs && node scripts/check-pwa.mjs",
+    "bump": "node scripts/bump-version.mjs"
+  }
+}

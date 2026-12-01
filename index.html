@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ελληνομάθεια B1 — Exam Trainer</title>
+  <meta name="description" content="Offline trainer for the Greek B1 certification exam: vocabulary for all 41 thematic units, reading, listening, picture description, writing and speaking." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1f6f8b" />
+  <meta name="b1-version" content="1.2.1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Greek B1" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f8b'/><text x='50' y='68' font-size='52' font-family='Georgia,serif' text-anchor='middle' fill='%23fff'>Β1</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v=1.2.1" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/">
+        <span class="brand-mark">Β1</span>
+        <span class="brand-text">
+          <strong data-i18n="app.title">Greek B1</strong>
+          <small data-i18n="app.subtitle">Exam trainer</small>
+        </span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
+      <div class="sidebar-foot">
+        <span data-i18n="app.local">Saved in this browser</span>
+        <span id="appVersion" class="muted small" style="margin-left: auto">v1.2.1</span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuBtn" aria-label="Menu">☰</button>
+        <span class="topbar-title" id="topbarTitle"></span>
+        <div class="top-actions">
+          <button class="chip-btn" id="langBtn" title="Interface language">EN</button>
+          <button class="icon-btn" id="themeBtn" title="Theme">◐</button>
+          <a class="icon-btn" href="#/settings" title="Settings">⚙</a>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js?v=1.2.1"></script>
+</body>
+</html>

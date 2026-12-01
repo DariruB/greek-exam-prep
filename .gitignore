@@ -1,0 +1,16 @@
+# Local tooling
+node_modules/
+
+# Host/editor metadata
+.reasonix/
+.vscode/
+.idea/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local archives
+*.zip
+*.log

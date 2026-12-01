@@ -1,0 +1,23 @@
+{
+  "name": "Ελληνομάθεια B1 — Exam Trainer",
+  "short_name": "Greek B1",
+  "description": "Offline trainer for the Greek B1 certification exam: vocabulary for all 41 thematic units, reading, listening, picture description, writing and speaking.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1f6f8b",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vocabulary", "short_name": "Vocabulary", "url": "./#/vocab" },
+    { "name": "Reading", "short_name": "Reading", "url": "./#/reading" },
+    { "name": "Listening", "short_name": "Listening", "url": "./#/listening" }
+  ]
+}
