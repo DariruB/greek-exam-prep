@@ -1,6 +1,5 @@
 import { setLang, getLang, t } from "./i18n.js";
-import { getSettings, saveSettings, dueWords, onChange } from "./store.js";
-import { ALL_WORDS } from "./data/topics.js";
+import { getSettings, saveSettings, onChange } from "./store.js";
 import { h, mount, clear, stopSpeaking, toast, watchInstallPrompt } from "./ui.js";
 
 import { homeView } from "./views/home.js";
@@ -19,7 +18,7 @@ const NAV = [
     section: "nav.learn",
     items: [
       { route: "home", href: "#/", label: "nav.home", icon: "☀️" },
-      { route: "vocab", href: "#/vocab", label: "nav.vocab", icon: "📚", badge: "due" },
+      { route: "vocab", href: "#/vocab", label: "nav.vocab", icon: "📚" },
       { route: "reading", href: "#/reading", label: "nav.reading", icon: "📖" },
       { route: "listening", href: "#/listening", label: "nav.listening", icon: "🎧" },
       { route: "pictures", href: "#/pictures", label: "nav.pictures", icon: "🖼️" }
@@ -89,7 +88,6 @@ function applyTheme(theme) {
 function renderNav() {
   const nav = document.getElementById("nav");
   if (!nav) return;
-  const due = dueWords(ALL_WORDS).length;
   clear(nav);
   for (const group of NAV) {
     if (group.section) nav.append(h("div", { class: "nav-section" }, t(group.section)));
@@ -101,8 +99,7 @@ function renderNav() {
           "aria-current": item.route === currentRoute ? "page" : null
         },
           h("span", { class: "ico" }, item.icon),
-          h("span", {}, t(item.label)),
-          item.badge === "due" && due > 0 ? h("span", { class: "count" }, String(due)) : null
+          h("span", {}, t(item.label))
         )
       );
     }

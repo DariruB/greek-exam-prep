@@ -49,9 +49,8 @@ npm run check
 
 ### 1. Vocabulary — all 41 thematic units
 - 41 units from the syllabus document, **763 words and 206 phrases** with English meanings.
-- Per-unit study mode: flip cards, rate `Again / Good / Easy`, requeue mistakes.
-- Leitner spaced repetition (boxes 1–5, intervals 1 → 2 → 4 → 9 → 21 days); a mixed **review queue** collects everything due across units.
-- 10-question multiple-choice quizzes per unit, with best-score tracking.
+- Per-unit word list and flip cards: tap to reveal the meaning, then Next (or send a word to the back of the deck to see it again).
+- 10-question multiple-choice quizzes per unit.
 - Greek audio for every word and phrase.
 
 ### 2. Reading (Κατανόηση γραπτού λόγου)
