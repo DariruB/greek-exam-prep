@@ -314,6 +314,30 @@ function startStudy(root, topic, navigate, words) {
 /* quiz                                                               */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Three wrong meanings, all sharing the word's part of speech: same-POS words
+ * from the topic first, then the whole word bank. Identical meanings and the
+ * word itself are skipped, so the options are never a mix of nouns and verbs.
+ */
+function distractorsFor(word, pool, count = 3) {
+  const seen = new Set([word.en]);
+  const out = [];
+
+  const fill = (candidates) => {
+    for (const cand of shuffle(candidates)) {
+      if (out.length >= count) return;
+      if (cand.id === word.id || seen.has(cand.en)) continue;
+      seen.add(cand.en);
+      out.push(cand.en);
+    }
+  };
+
+  fill(pool.filter((x) => x.pos === word.pos));
+  fill(ALL_WORDS.filter((x) => x.pos === word.pos));
+  fill(ALL_WORDS); // safety net if a part of speech ever has fewer than 4 words
+  return out;
+}
+
 function startQuiz(root, topic, navigate) {
   const pool = topic.words.length >= 4 ? topic.words : ALL_WORDS;
   const chosen = sample(topic.words, Math.min(10, topic.words.length));
@@ -322,8 +346,7 @@ function startQuiz(root, topic, navigate) {
   let answered = false;
 
   const questions = chosen.map((w) => {
-    const distractors = sample(pool.filter((x) => x.id !== w.id), 3).map((x) => x.en);
-    const options = shuffle([w.en, ...distractors]);
+    const options = shuffle([w.en, ...distractorsFor(w, pool)]);
     return { word: w, options, answer: w.en };
   });
 
